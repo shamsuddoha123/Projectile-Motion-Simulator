@@ -1,0 +1,464 @@
+/* Professional Color Palette (extracted from image) */
+:root {
+    /* Core Palette */
+    --primary-blue: #3498db; /* A vibrant but professional blue (Button, Ring) */
+    --primary-blue-dark: #2980b9; /* Darker shade for button hover/active shadow */
+    --text-dark: #34495e; /* Dark charcoal for main text (Titles, Labels) */
+    --text-medium: #7f8c8d; /* Medium grey for muted text (Metric labels) */
+    --border-light: #bdc3c7; /* Light grey for borders (Cards, Inputs, Metrics) */
+    --border-medium: #95a5a6; /* Medium grey for stronger borders (Card outlines) */
+    --shadow-base: rgba(0, 0, 0, 0.1); /* Soft shadow */
+    --shadow-strong: rgba(0, 0, 0, 0.2); /* Stronger shadow for cards */
+
+    /* Backgrounds */
+    --background-light: #f4f7f6; /* Very light grey/off-white (General background) */
+    --background-card: #ffffff; /* Pure white for cards */
+    --background-input: #ffffff; /* Pure white for inputs */
+
+    /* Simulation Specific Colors */
+    --sim-projectile: #e74c3c; /* Clear, distinct red for projectile & metric values */
+    --sim-trail: #f39c12; /* Warm orange for projectile trail */
+    --sim-line-1: #2ecc71; /* Green for plot line 1 (e.g., Vx, Ax) & slider track */
+    --sim-line-2: #9b59b6; /* Purple for plot line 2 (e.g., Vy, Ay) */
+    --sim-grid: #ecf0f1; /* Very light grey for plot grid lines */
+    --sim-ground: #81c784; /* Soft green for ground line */
+    --sim-sky-light: #a8dadf; /* Light blue for sky background top */
+    --sim-sky-dark: #457b9d; /* Medium blue for sky background bottom */
+    --sim-cloud: #f1faee; /* Off-white for clouds */
+
+    /* Mapped to general shadcn-like variables for consistency */
+    --background: var(--background-light);
+    --foreground: var(--text-dark);
+    --border: var(--border-light);
+    --input: var(--background-input);
+    --ring: var(--primary-blue); /* Focus ring color */
+    --primary: var(--primary-blue);
+    --primary-foreground: #ffffff;
+    --secondary: var(--background-medium); /* A slightly darker background for secondary elements */
+    --secondary-foreground: var(--text-dark);
+    --muted: var(--background-medium);
+    --muted-foreground: var(--text-medium);
+    --accent: var(--background-medium);
+    --accent-foreground: var(--text-dark);
+    --destructive: var(--sim-projectile); /* Red for destructive actions */
+    --destructive-foreground: #ffffff;
+    --card: var(--background-card);
+    --card-foreground: var(--text-dark);
+    --popover: var(--background-card);
+    --popover-foreground: var(--text-dark);
+
+    --radius-lg: 0.75rem; /* Slightly rounded corners */
+    --radius-md: 0.5rem;
+    --radius-sm: 0.25rem;
+
+    /* Button shadows */
+    --button-shadow: 0 8px 0 0 var(--primary-blue-dark);
+    --button-shadow-hover: 0 6px 0 0 var(--primary-blue-dark);
+    --button-shadow-active: 0 3px 0 0 var(--primary-blue-dark);
+}
+
+/* Base styles */
+html, body {
+    height: 100%; /* Ensure html and body take full height */
+    margin: 0;
+    font-family: sans-serif;
+    color: var(--foreground);
+    background-color: var(--background);
+    min-height: 100vh;
+    overflow-x: hidden; /* Prevent horizontal scroll from cloud animation */
+}
+
+.container {
+    display: flex; /* Keep flex for column layout */
+    flex-direction: column;
+    align-items: center; /* Center content horizontally */
+    padding: 3rem 1rem; /* py-12 */
+    width: 100%;
+    max-width: 72rem; /* max-w-6xl */
+    margin-left: auto;
+    margin-right: auto;
+    min-height: 100vh; /* Ensure container also takes full height */
+    box-sizing: border-box; /* Include padding in element's total width and height */
+    position: relative; /* Ensure content is above the fixed background */
+    z-index: 1; /* Ensure content is above the fixed background */
+    background-color: var(--background); /* Explicitly set background for content */
+}
+
+.title {
+    font-size: clamp(1.75rem, 5vw, 2.25rem); /* Responsive font size */
+    font-weight: bold;
+    color: var(--primary-blue);
+    margin-bottom: 2rem; /* mb-8 */
+    text-shadow: 4px 4px 0px var(--shadow-base); /* text-shadow-lg */
+    text-align: center; /* Center title on small screens */
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 1rem; /* p-4 */
+    gap: 1.5rem; /* gap-6 */
+    width: 100%;
+}
+
+@media (min-width: 1024px) { /* lg breakpoint */
+    .main-content {
+        flex-direction: row;
+    }
+}
+
+/* Card styles */
+.card {
+    padding: 1rem; /* p-4 */
+    background-color: var(--card);
+    border: 4px solid var(--border-medium);
+    box-shadow: 10px 10px 0px 0px var(--shadow-strong); /* Stronger shadow */
+    border-radius: var(--radius-lg); /* Larger, more rounded corners */
+}
+
+.card-header {
+    margin-bottom: 1rem; /* Adjust as needed */
+}
+
+.card-title {
+    color: var(--foreground);
+    font-size: clamp(1.25rem, 4vw, 1.5rem); /* Responsive font size */
+    font-weight: bold;
+}
+
+.card-title-small {
+    color: var(--foreground);
+    font-size: clamp(1rem, 3.5vw, 1.25rem); /* Responsive font size */
+    font-weight: bold;
+}
+
+.card-content {
+    /* Default padding, can be overridden by specific cards */
+}
+
+.controls-card {
+    width: 100%;
+}
+
+@media (min-width: 1024px) { /* lg breakpoint */
+    .controls-card {
+        width: 33.333333%; /* lg:w-1/3 */
+    }
+}
+
+.visualization-metrics {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 1.5rem; /* gap-6 */
+}
+
+@media (min-width: 1024px) { /* lg breakpoint */
+    .visualization-metrics {
+        width: 66.666667%; /* lg:w-2/3 */
+    }
+}
+
+/* Input and Slider styles */
+.space-y-6 > div {
+    margin-bottom: 1.5rem; /* space-y-6 */
+}
+
+.label {
+    display: block;
+    color: var(--text-dark);
+    font-weight: 600; /* font-semibold */
+    margin-bottom: 0.5rem;
+    font-size: clamp(0.875rem, 2.5vw, 1rem); /* Responsive font size */
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem; /* gap-4 */
+    margin-top: 0.5rem; /* mt-2 */
+}
+
+.slider {
+    flex-grow: 1; /* flex-grow */
+    -webkit-appearance: none;
+    width: 100%;
+    height: 8px;
+    background: var(--sim-line-1); /* Track color */
+    outline: none;
+    opacity: 0.7;
+    transition: opacity .2s;
+    border-radius: 4px;
+}
+
+.slider:hover {
+    opacity: 1;
+}
+
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: var(--sim-projectile); /* Thumb color */
+    border: 2px solid var(--border-medium);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2); /* shadow-md */
+}
+
+.slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: var(--sim-projectile);
+    border: 2px solid var(--border-medium);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.text-input {
+    width: 6rem; /* w-24 */
+    max-width: 100px; /* Ensure it doesn't overflow on very small screens */
+    background-color: var(--background-input);
+    border: 2px solid var(--border-medium);
+    color: var(--foreground);
+    font-weight: bold;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1); /* shadow-sm */
+    border-radius: var(--radius-sm); /* rounded-md */
+    padding: 0.5rem 0.75rem; /* px-3 py-2 */
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box; /* Include padding in width */
+    font-size: clamp(0.875rem, 2.5vw, 1rem); /* Responsive font size */
+}
+
+.text-input:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 2px var(--primary-blue); /* focus:ring-2 focus:ring-primary-blue focus:border-primary-blue */
+}
+
+/* Switch styles */
+.toggle-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 28px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--sim-projectile); /* Off state color */
+    transition: .4s;
+    border-radius: 28px; /* round */
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .toggle-slider {
+    background-color: var(--sim-line-1); /* On state color */
+}
+
+input:checked + .toggle-slider:before {
+    transform: translateX(20px);
+}
+
+/* Button styles */
+.button {
+    width: 100%;
+    background-color: var(--primary-blue);
+    color: var(--primary-foreground);
+    font-weight: bold;
+    padding: 0.75rem 1.5rem; /* py-3 px-6 */
+    border-radius: var(--radius-lg);
+    box-shadow: var(--button-shadow);
+    border: 2px solid var(--border-medium);
+    transition: all 0.1s ease-out;
+    cursor: pointer;
+    position: relative;
+    top: 0;
+    left: 0;
+    font-size: clamp(1rem, 3vw, 1.125rem); /* Responsive font size */
+}
+
+.button:hover {
+    box-shadow: var(--button-shadow-hover);
+    transform: translateY(2px) scale(1.02); /* Slightly less aggressive scale */
+}
+
+.button:active {
+    box-shadow: var(--button-shadow-active);
+    transform: translateY(5px) scale(0.98); /* Slightly less aggressive scale */
+}
+
+/* Canvas visualization */
+.canvas-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 50%; /* aspect-[2/1] (height is 50% of width) */
+    background-color: var(--sim-sky-light);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 4px solid var(--border-medium);
+}
+
+#simulation-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Output Metrics */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* grid-cols-1 */
+    gap: 1rem; /* gap-4 */
+}
+
+@media (min-width: 768px) { /* md breakpoint */
+    .metrics-grid {
+        grid-template-columns: repeat(3, 1fr); /* md:grid-cols-3 */
+    }
+}
+
+.metric-item {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--background-input);
+    padding: 0.75rem; /* p-3 */
+    border-radius: var(--radius-md); /* rounded-lg */
+    border: 2px solid var(--border-medium);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1); /* shadow-md */
+}
+
+.metric-label {
+    font-size: clamp(0.75rem, 2vw, 0.875rem); /* Responsive font size */
+    color: var(--text-medium);
+    font-weight: 500; /* font-medium */
+}
+
+.metric-value {
+    font-size: clamp(1rem, 3vw, 1.125rem); /* Responsive font size */
+    font-weight: bold;
+    color: var(--sim-projectile);
+}
+
+/* Motion Plots Grid */
+.motion-plots-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* grid-cols-1 */
+    gap: 1.5rem; /* gap-6 */
+}
+
+@media (min-width: 1024px) { /* lg breakpoint */
+    .motion-plots-grid {
+        grid-template-columns: repeat(2, 1fr); /* lg:grid-cols-2 */
+    }
+}
+
+.plot-card {
+    /* Inherits .card styles */
+}
+
+.plot-canvas-container {
+    height: 300px; /* Fixed height for plots */
+    width: 100%;
+    background-color: var(--background-input); /* Background for plots */
+    border-radius: var(--radius-md); /* Slightly less rounded than main cards */
+    overflow: hidden;
+    border: 2px solid var(--border-medium); /* Border for plot canvases */
+}
+
+.plot-canvas-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* App Background Animation (Clouds) */
+@keyframes moveCloudsSlow {
+    0% {
+        background-position: -200px 50px, 100px 150px, 400px 80px;
+    }
+    100% {
+        background-position: calc(100% + 200px) 50px, calc(100% + 100px) 150px, calc(100% + 400px) 80px;
+    }
+}
+
+@keyframes moveCloudsFast {
+    0% {
+        background-position: -100px 20px, 250px 120px;
+    }
+    100% {
+        background-position: calc(100% + 100px) 20px, calc(100% + 250px) 120px;
+    }
+}
+
+.app-background {
+    /* Ensure it covers the whole viewport */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1; /* Send to back */
+
+    background-image:
+        radial-gradient(circle at 50% 50%, var(--sim-cloud) 0%, rgba(255, 255, 255, 0) 70%),
+        radial-gradient(circle at 50% 50%, var(--sim-cloud) 0%, rgba(255, 255, 255, 0) 70%),
+        radial-gradient(circle at 50% 50%, var(--sim-cloud) 0%, rgba(255, 255, 255, 0) 70%),
+        radial-gradient(circle at 50% 50%, var(--sim-cloud) 0%, rgba(255, 255, 255, 0) 70%),
+        radial-gradient(circle at 50% 50%, var(--sim-cloud) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(to bottom, var(--sim-sky-light), var(--sim-sky-dark));
+
+    background-size:
+        250px 120px, /* Slow Cloud 1 */
+        300px 150px, /* Slow Cloud 2 */
+        200px 100px, /* Slow Cloud 3 */
+        280px 130px, /* Fast Cloud 1 */
+        220px 110px, /* Fast Cloud 2 */
+        100% 100%; /* Sky gradient covers full area */
+
+    background-position:
+        -200px 50px, /* Slow Cloud 1 initial position */
+        100px 150px, /* Slow Cloud 2 initial position */
+        400px 80px, /* Slow Cloud 3 initial position */
+        -100px 20px, /* Fast Cloud 1 initial position */
+        250px 120px, /* Fast Cloud 2 initial position */
+        0% 0%; /* Sky gradient */
+
+    background-repeat: no-repeat;
+    animation: moveCloudsSlow 120s linear infinite, moveCloudsFast 80s linear infinite;
+}
